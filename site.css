@@ -187,7 +187,12 @@ a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 0.
 /* Buttons */
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 52px; padding: 0 24px;
+  /* Pill padding, optically corrected: a semicircular end of radius r
+     removes r * (1 - pi/4) of space on average, so add it back to make
+     the label sit --px from the edge visually. 0.2146 = 1 - pi/4. */
+  --h: 52px; --px: 1em;
+  min-height: var(--h);
+  padding: 0 calc(var(--px) + var(--h) / 2 * 0.2146);
   border-radius: 999px; border: 0;
   background: var(--accent); color: var(--on-accent);
   font: 700 1rem/1 var(--font-display); letter-spacing: -0.005em;
@@ -199,7 +204,7 @@ a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 0.
 }
 @media (prefers-reduced-motion: no-preference) { .btn:active { transform: scale(0.97); } }
 .btn:active { background: color-mix(in srgb, var(--accent) 78%, var(--ink)); }
-.btn-small { white-space: nowrap; min-height: 40px; padding: 0 16px; border-radius: 999px; font-size: var(--fs-sm); }
+.btn-small { --h: 40px; white-space: nowrap; font-size: var(--fs-sm); }
 
 /* Phones: crops of the App Store screenshots, corners clipped to the screen. */
 .phone { margin: 0; }
