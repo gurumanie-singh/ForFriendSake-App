@@ -528,3 +528,7 @@ details p { margin-top: 8px; max-width: 60ch; }
 :root:not([data-theme="dark"]) .phone img.shot {
   box-shadow: 0 0 0 1px var(--phone-edge), 0 24px 40px -28px rgba(28, 28, 30, 0.35);
 }
+
+/* Ring dot order (was inline style="--i:n"; moved here so the CSP needs no
+   'unsafe-inline' for styles). */
+.dot-0 { --i: 0; } .dot-1 { --i: 1; } .dot-2 { --i: 2; } .dot-3 { --i: 3; } .dot-4 { --i: 4; }
