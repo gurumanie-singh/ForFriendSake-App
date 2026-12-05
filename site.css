@@ -537,3 +537,11 @@ details p { margin-top: 8px; max-width: 60ch; }
 /* Ring dot order (was inline style="--i:n"; moved here so the CSP needs no
    'unsafe-inline' for styles). */
 .dot-0 { --i: 0; } .dot-1 { --i: 1; } .dot-2 { --i: 2; } .dot-3 { --i: 3; } .dot-4 { --i: 4; }
+
+/* Invite page (/join/, 2026-12-05) */
+.join-code {
+  margin: 8px 0 28px; font: 700 clamp(2.4rem, 9vw, 3.6rem)/1 var(--font-display);
+  letter-spacing: 0.12em; font-variant-numeric: tabular-nums;
+}
+.join-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+.join-copy { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px currentColor; }
