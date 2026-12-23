@@ -41,6 +41,16 @@
   place.hidden = false;
   byId("this").textContent = "this";
 
+  // The code stays inside the circle, even one with many wide letters.
+  var circle = place.closest(".invite-circle");
+  function fit() {
+    place.style.fontSize = "";
+    var size = parseFloat(getComputedStyle(place).fontSize), room = circle.clientWidth * 0.75;
+    if (place.offsetWidth > room) place.style.fontSize = (100 * size * room / place.offsetWidth / circle.clientWidth).toFixed(2) + "cqw";
+  }
+  fit();
+  document.fonts.ready.then(fit);
+
   var copy = byId("copy");
   if (!navigator.clipboard) return;
   copy.hidden = false;

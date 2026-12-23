@@ -37,7 +37,7 @@ The 250 metre circle is drawn to scale, because that is how far check-in reaches
 | `privacy/`, `support/` | Redirects from old addresses |
 | `.well-known/apple-app-site-association` | Lets iOS open invite links straight in the app, from the first version that asks for them (`feature/core-loop` in the app repo) |
 
-Browsers keep a file for 10 minutes. When you change a page and `site.css`, `site.js` or `community.js` together, raise the number in `?v=3` on every page, so nobody gets half of the old site.
+Browsers keep a file for 10 minutes. When you change a page and `site.css`, `site.js` or `community.js` together, raise the number in `?v=4` on every page, so nobody gets half of the old site.
 
 ## Keeping it safe
 
