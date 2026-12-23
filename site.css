@@ -443,6 +443,59 @@ details[open] summary::after { background: var(--priya); box-shadow: 0 0 12px co
   .invite-next { margin-top: 58px; }
 }
 
+/* ── For teams and clubs ──────────────────────────────────── */
+
+.org { padding: clamp(100px, 12vh, 136px) 0 120px; }
+.org-top { display: grid; grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr); gap: 36px; align-items: center; }
+.org h2 { font-size: clamp(2rem, 1.4rem + 2.1vw, 3.2rem); line-height: 1.04; letter-spacing: -0.025em; }
+.org h3 { font-size: 1.3125rem; font-weight: 650; line-height: 1.3; }
+.org section > p, .org li p, .org-prices p, .org details p { color: var(--ink-2); text-wrap: pretty; }
+
+/* One metre is one unit. The circle is 250 metres, the same as in the app. */
+.turnout { position: relative; margin: 0; aspect-ratio: 1; }
+.turnout svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.streets { -webkit-mask-image: radial-gradient(circle closest-side, #000 64%, transparent); mask-image: radial-gradient(circle closest-side, #000 64%, transparent); }
+.people { overflow: visible; will-change: transform; }
+.st { fill: none; stroke: var(--lamp); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0 11; opacity: 0.45; }
+.st.big { stroke-width: 4.2; opacity: 0.65; }
+.lit .st { stroke: var(--warm); stroke-width: 3.7; opacity: 0.95; }
+.ring { fill: none; stroke: var(--ink-3); stroke-width: 2.8; stroke-linecap: round; stroke-dasharray: 0 8.73; }
+.turnout .arc { stroke-width: 5.6; stroke-dasharray: 0 8.73; transition: opacity 0.4s; }
+.arc.off { opacity: 0; }
+.way { fill: none; stroke: currentColor; stroke-width: 4.6; stroke-linecap: round; stroke-dasharray: 0 11; opacity: 0.85; }
+.turnout .out { stroke-width: 4; }
+.who .dot { stroke: transparent; stroke-width: 4; transform: scale(0.72); transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.who .glow { opacity: 0; transition: opacity 0.5s; }
+.who.here .dot { transform: none; }
+.who.here .glow { opacity: 1; }
+.who.waiting .dot { fill: var(--bg); stroke: var(--ink); transform: none; }
+.turnout-label { position: absolute; left: 0; right: 0; bottom: 77.4%; text-align: center; line-height: 1.3; font-size: 1.0625rem; }
+.turnout-label::before { content: ""; position: absolute; z-index: -1; inset: -4px 26%; border-radius: 99px; background: var(--bg); opacity: 0.85; filter: blur(9px); }
+.turnout-label b { display: block; font-weight: 660; }
+.turnout-label span { color: var(--ink-2); font-size: 0.9375rem; font-feature-settings: "tnum"; }
+
+.org-say { margin-top: clamp(76px, 12vh, 140px); }
+.org-say h2 { max-width: 12.5em; font-size: clamp(2.2rem, 1.4rem + 3vw, 4rem); }
+.org-say p { max-width: 31em; margin-top: 20px; }
+.org-part { margin-top: clamp(88px, 14vh, 156px); }
+.org-steps, .org-prices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; margin-top: 36px; }
+.org-steps li, .org-prices > div { padding: 22px 0 34px; border-top: 1px solid var(--line); }
+.org-steps p { max-width: 30em; margin-top: 8px; }
+.org-prices .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 14px 0 10px; }
+.price b { color: var(--ink); font-size: clamp(3rem, 2rem + 3.4vw, 4.6rem); font-weight: 700; line-height: 1; letter-spacing: -0.035em; font-feature-settings: "tnum"; }
+.org-prices .founding { color: var(--ink); font-weight: 620; }
+.org-prices .founding + p { max-width: 27em; margin-top: 10px; }
+.org-know { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 20px 56px; }
+.org-know details:first-child { border-top: 1px solid var(--line); }
+.org details p { max-width: 36em; margin: 0 0 22px; }
+.org-start p { max-width: 33em; margin: 18px 0 30px; }
+@media (max-width: 859px) {
+  .org { padding-bottom: 88px; }
+  .org-top, .org-steps, .org-prices, .org-know { grid-template-columns: minmax(0, 1fr); }
+  .org-top { gap: 10px; }
+  .turnout { width: calc(100% + 40px); max-width: 640px; margin-inline: -20px; justify-self: center; }
+}
+
 /* ── A phone on its side ──────────────────────────────────── */
 @media (max-height: 480px) {
   .hero { padding-top: 78px; padding-bottom: 14px; }

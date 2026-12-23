@@ -25,6 +25,7 @@ The 250 metre circle is drawn to scale, because that is how far check-in reaches
 |---|---|
 | `index.html`, `city.js` | The home page, and the city behind it |
 | `join/` | What an invite link opens: `/join/?code=ABCD2345` shows the code and the way to the app |
+| `organisers.html`, `turnout.js` | For teams and clubs, with the map of who turned up |
 | `founding-squad.html` | Joining the Founding Squad. With the link from the welcome email, it's the page for sending ideas |
 | `confirm.html`, `unsubscribe.html` | The other pages the emails link to |
 | `community.js` | Calls the Founding Squad Cloud Functions. Their source is in the app repo, in `functions/community/` |
