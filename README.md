@@ -1,28 +1,54 @@
 # forfriendsake.com
 
-The website for [ForFriendSake](https://apps.apple.com/us/app/forfriendsake/id6757169962),
-an iPhone app for friend groups: make a squad, plan at a real place, check in when you
-get there, and climb the leaderboard.
+The website for [ForFriendSake](https://apps.apple.com/app/id6757169962), an iPhone app for friend groups: make a squad, pin a real place, check in when you get there, and climb the leaderboard.
 
-Plain HTML, CSS and JavaScript served by GitHub Pages from `main`. No build step.
+![Singapore at night, drawn in dots of light, with a circle around Maxwell Food Centre. Text: Points for showing up.](assets/og.png)
+
+It's plain HTML, CSS and JavaScript, served by GitHub Pages from `main`. There is no build step and no library, so **a push to `main` is live within minutes**.
+
+```bash
+python3 -m http.server 8000   # then open localhost:8000
+```
+
+## The idea
+
+The home page is central Singapore at night, drawn from its real streets and buildings. It tells the story of one hangout, from Tuesday to Friday, and anyone can tap the city to move the plan. Two rules hold on every page:
+
+1. **A light is somebody who is there. An outline is somebody who said they would come.** Jo is an outline until the very end.
+2. **Colour belongs to people.** Everything else is black and white.
+
+The 250 metre circle is drawn to scale, because that is how far check-in reaches in the app. The site never promises points for a check-in: they are worked out after the hangout ends.
+
+## Where things are
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home page |
-| `support.html` | Help and FAQ |
-| `privacy.html` | Privacy policy |
-| `404.html` | Served by GitHub Pages for unknown paths |
-| `confirm.html`, `founding-squad.html`, `unsubscribe.html` | Founding Squad email list: confirm, send an idea, unsubscribe |
-| `community.js` | Calls the Founding Squad Cloud Functions (source in the app repo, `functions/community/`) |
-| `privacy/`, `support/` | Redirects for the old folder-style URLs |
-| `site.css`, `site.js` | Shared styles and behaviour (theme toggle, mobile menu, the check-in ring) |
-| `assets/screens/` | Phone screens cropped from the App Store screenshots |
-| `assets/og.png` | 1200×630 link preview image |
+| `index.html`, `city.js` | The home page, and the city behind it |
+| `founding-squad.html` | Joining the Founding Squad. With the link from the welcome email, it's the page for sending ideas |
+| `confirm.html`, `unsubscribe.html` | The other pages the emails link to |
+| `community.js` | Calls the Founding Squad Cloud Functions. Their source is in the app repo, in `functions/community/` |
+| `support.html`, `privacy.html`, `404.html` | Help, the privacy policy, and the page for wrong addresses |
+| `site.css`, `site.js`, `theme.js` | Shared styles, the header and theme switch, and the theme before anything is drawn |
+| `assets/city.bin` | The streets, shoreline and towers (see below) |
+| `assets/city-dark.webp`, `assets/city-light.webp` | Still pictures for browsers without WebGL or JavaScript |
+| `assets/screens/` | Real screens from the app |
+| `privacy/`, `support/` | Redirects from old addresses |
 
-To preview locally:
+Browsers keep a file for 10 minutes. When you change a page and `site.css`, `site.js` or `community.js` together, raise the number in `?v=2` on every page, so nobody gets half of the old site.
 
-```bash
-python3 -m http.server 8000
-```
+## Keeping it safe
+
+- Every page has a Content-Security-Policy that names exactly what it may load. Most pages can only use their own files. Only `founding-squad.html` may load anything from another company (Cloudflare Turnstile, the spam check).
+- No scripts or styles are written into the pages, and no script turns text into HTML. If a change needs either, change the design and not the policy.
+- The consent sentence on the signup form must match `CONSENT_VERSION` in `functions/community/core.js`. Change both together.
+- To report a security problem, see [`security.txt`](https://www.forfriendsake.com/.well-known/security.txt).
+
+## The city
+
+`assets/city.bin` holds 5,800 street lines, 1,750 towers and 620 street names as varints: a count, then zigzag steps in metres from the point before. `readCity` in `city.js` reads it. The middle of the map is 1.2868° N, 103.8520° E.
+
+It is made from [OpenStreetMap](https://www.openstreetmap.org/copyright) data, © OpenStreetMap contributors, by way of [OpenFreeMap](https://openfreemap.org) and [OpenMapTiles](https://www.openmaptiles.org). `assets/city.bin` is available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
+
+The lettering is [National Park](https://github.com/benhoepner/National-Park), under the SIL Open Font License (`assets/fonts/OFL.txt`).
 
 Contact: support@forfriendsake.com · © 2026 Gurumanie Singh Dhiman

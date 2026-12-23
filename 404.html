@@ -1,32 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Q78qnGCR+weK57dZ8ulx9yjwKFmbaAq4QQo59J2/CUE=' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' data: https://us-central1-forfriendsake-6b5d0.cloudfunctions.net https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem("ffs-theme");
-        if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        document.documentElement.setAttribute("data-theme", t);
-      } catch (e) {}
-    })();
-  </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <!-- What this page may load. GitHub Pages can't send this as a header, so it goes here. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found · ForFriendSake</title>
-  <meta name="robots" content="noindex" />
-  <link rel="icon" href="/assets/favicon.png" type="image/png" />
-  <link rel="stylesheet" href="/site.css" />
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/icon.png">
+  <link rel="preload" href="/assets/fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css?v=2">
+  <script src="/theme.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-nav" id="site-nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="/">
+        <svg class="mark" viewBox="177 185 927 765" aria-hidden="true" focusable="false"><path class="m-y" d="M260 210 Q260 270 320 270 Q260 270 260 330 Q260 270 200 270 Q260 270 260 210 Z"/><path class="m-m" d="M1010 600 C988 552 860 548 860 628 C860 708 1024 704 1024 792 C1024 880 872 890 846 836"/><path class="m-o" d="M392 830 V430 C392 310 446 258 522 266"/><path class="m-y" d="M636 830 V430 C636 310 690 258 766 266"/><path class="m-o m-arm" d="M282 480 H746"/></svg>
+        ForFriendSake
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a class="nav-link spare" href="/">Home</a>
+        <a class="nav-link" href="/privacy.html">Privacy</a>
+        <a class="nav-link" href="/support.html">Support</a>
+      </nav>
+      <a class="nav-get" id="nav-get" href="https://apps.apple.com/app/id6757169962">Get the app</a>
+      <button class="theme" id="theme" type="button" aria-label="Switch to day">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
   <main id="main" class="doc">
     <div class="wrap">
       <header class="doc-header">
-        <h1>This page isn’t here.</h1>
-        <p class="doc-lede">The link may be old or mistyped. Try the <a href="/">home page</a>, <a href="/support.html">support</a>, or the <a href="/privacy.html">privacy policy</a>.</p>
+        <h1>This page never showed up.</h1>
+        <p class="doc-lede">It said it was five minutes away. The link may be old or mistyped, so try the <a href="/">home page</a>, <a href="/support.html">support</a> or the <a href="/privacy.html">privacy policy</a>.</p>
       </header>
+      <svg class="nobody" viewBox="0 0 420 210" role="img" aria-label="An empty circle around a pin. One outline is outside it, labelled: this page, leaving now.">
+        <ellipse class="ring" cx="150" cy="88" rx="146" ry="64"/>
+        <circle class="pin" cx="150" cy="88" r="5"/>
+        <circle class="out" cx="248" cy="188" r="7"/>
+        <text x="266" y="193"><tspan class="name">This page</tspan> leaving now</text>
+      </svg>
     </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <p>© 2026 Gurumanie Singh Dhiman. For ages 13 and up.</p>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="/">Home</a>
+          <a href="https://apps.apple.com/app/id6757169962">App Store</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/support.html">Support</a>
+          <a href="mailto:support@forfriendsake.com">support@forfriendsake.com</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/site.js?v=2" defer></script>
 </body>
 </html>
