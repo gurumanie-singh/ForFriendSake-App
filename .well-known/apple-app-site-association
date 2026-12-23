@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["9DX6NAW98B.com.GurumanieSingh.ForFriendSake"],
+        "components": [
+          { "/": "/join/*", "comment": "Squad invite links open the join sheet" },
+          { "/": "/join", "comment": "Squad invite links without a trailing slash" }
+        ]
+      }
+    ]
+  }
+}
