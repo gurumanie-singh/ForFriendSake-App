@@ -1,47 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="shouldbe403-verification" content="sb403-KYxv8A3XZxRW_0lCScla-diUHjvoUxqj" />
-  <meta name="shouldbe403-verification" content="sb403-CHASwC_mP5Wi0E2pPrrYHdFV1B1wfd3n" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Q78qnGCR+weK57dZ8ulx9yjwKFmbaAq4QQo59J2/CUE=' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' data: https://us-central1-forfriendsake-6b5d0.cloudfunctions.net https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem("ffs-theme");
-        if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        document.documentElement.setAttribute("data-theme", t);
-      } catch (e) {}
-    })();
-  </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="apple-itunes-app" content="app-id=6757169962, app-argument=https://www.forfriendsake.com/" />
+  <meta charset="utf-8">
+  <meta name="shouldbe403-verification" content="sb403-KYxv8A3XZxRW_0lCScla-diUHjvoUxqj">
+  <meta name="shouldbe403-verification" content="sb403-CHASwC_mP5Wi0E2pPrrYHdFV1B1wfd3n">
+  <!-- What this page may load. GitHub Pages can't send this as a header, so it goes here. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ForFriendSake: points for showing up</title>
-  <meta name="description" content="An iPhone app for friend groups. Make a squad, plan at a real place, check in when you get there, and climb the leaderboard for meetups that actually happen." />
-  <link rel="canonical" href="https://www.forfriendsake.com/" />
-  <link rel="icon" href="assets/favicon.png" type="image/png" />
-  <link rel="apple-touch-icon" href="assets/icon.png" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.forfriendsake.com/" />
-  <meta property="og:title" content="ForFriendSake: points for showing up" />
-  <meta property="og:description" content="Make a squad, plan at a real place, and check in when you get there. Squads rank on the meetups that actually happen." />
-  <meta property="og:image" content="https://www.forfriendsake.com/assets/og.png" />
-  <meta property="og:image:alt" content="ForFriendSake: points for showing up. Free on the App Store for iPhone and iPad." />
-  <meta property="og:site_name" content="ForFriendSake" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
-  <link rel="stylesheet" href="site.css" />
+  <meta name="description" content="An iPhone app for friend groups. Make a squad, pin a real place, check in when you get there, and climb the leaderboard for hangouts that actually happen.">
+  <link rel="canonical" href="https://www.forfriendsake.com/">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ForFriendSake">
+  <meta property="og:url" content="https://www.forfriendsake.com/">
+  <meta property="og:title" content="ForFriendSake: points for showing up">
+  <meta property="og:description" content="Make a squad, pin a real place, and check in when you get there. Squads rank on the hangouts that actually happen.">
+  <meta property="og:image" content="https://www.forfriendsake.com/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Singapore at night, drawn in dots of light. Text: Points for showing up.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-itunes-app" content="app-id=6757169962, app-argument=https://www.forfriendsake.com/">
+  <link rel="preload" href="assets/fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css?v=2">
+  <script src="theme.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "ForFriendSake",
+    "description": "An iPhone app for friend groups. Make a squad, pin a real place, and check in when you get there.",
     "operatingSystem": "iOS 26.1+",
     "applicationCategory": "SocialNetworkingApplication",
+    "image": "https://www.forfriendsake.com/assets/icon.png",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "downloadUrl": "https://apps.apple.com/app/id6757169962",
     "author": { "@type": "Person", "name": "Gurumanie Singh Dhiman" }
@@ -50,191 +45,198 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-nav">
+  <header class="site-nav" id="site-nav">
     <div class="nav-inner">
-      <a class="nav-brand" href="index.html">
-        <svg class="mark" viewBox="177 185 927 765" width="34" height="28" aria-hidden="true" focusable="false"><path class="m-y" d="M260 210 Q260 270 320 270 Q260 270 260 330 Q260 270 200 270 Q260 270 260 210 Z"/><path class="m-m" d="M1010 600 C988 552 860 548 860 628 C860 708 1024 704 1024 792 C1024 880 872 890 846 836"/><path class="m-o" d="M392 830 V430 C392 310 446 258 522 266"/><path class="m-y" d="M636 830 V430 C636 310 690 258 766 266"/><path class="m-o m-arm" d="M282 480 H746"/></svg>
+      <a class="nav-brand" href="./">
+        <svg class="mark" viewBox="177 185 927 765" aria-hidden="true" focusable="false"><path class="m-y" d="M260 210 Q260 270 320 270 Q260 270 260 330 Q260 270 200 270 Q260 270 260 210 Z"/><path class="m-m" d="M1010 600 C988 552 860 548 860 628 C860 708 1024 704 1024 792 C1024 880 872 890 846 836"/><path class="m-o" d="M392 830 V430 C392 310 446 258 522 266"/><path class="m-y" d="M636 830 V430 C636 310 690 258 766 266"/><path class="m-o m-arm" d="M282 480 H746"/></svg>
         ForFriendSake
       </a>
-      <nav aria-label="Primary">
-        <ul class="nav-links">
-          <li><a class="nav-link" href="#how">How it works</a></li>
-          <li><a class="nav-link" href="#join">Founding Squad</a></li>
-          <li><a class="nav-link" href="privacy.html">Privacy</a></li>
-          <li><a class="nav-link" href="support.html">Support</a></li>
-        </ul>
+      <nav class="nav-links" aria-label="Main">
+        <a class="nav-link spare" href="#tuesday">How it works</a>
+        <a class="nav-link spare" href="#questions">Questions</a>
+        <a class="nav-link spare" href="support.html">Support</a>
       </nav>
-      <div class="nav-actions">
-        <a class="btn btn-small" href="https://apps.apple.com/app/id6757169962">Get the app</a>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><line x1="12" y1="2.5" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="21.5"/><line x1="4.2" y1="4.2" x2="5.6" y2="5.6"/><line x1="18.4" y1="18.4" x2="19.8" y2="19.8"/><line x1="2.5" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="21.5" y2="12"/><line x1="4.2" y1="19.8" x2="5.6" y2="18.4"/><line x1="18.4" y1="5.6" x2="19.8" y2="4.2"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.3A8.2 8.2 0 1 1 9.7 4a6.6 6.6 0 0 0 10.3 10.3Z"/></svg>
-        </button>
-        <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-controls="navPanel" aria-expanded="false">
-          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
-          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
-        </button>
-      </div>
+      <a class="nav-get" id="nav-get" href="https://apps.apple.com/app/id6757169962">Get the app</a>
+      <button class="theme" id="theme" type="button" aria-label="Switch to day">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
     </div>
   </header>
-  <nav class="nav-panel" id="navPanel" aria-label="Mobile">
-    <a href="#how">How it works</a>
-    <a href="#join">Founding Squad</a>
-    <a href="privacy.html">Privacy</a>
-    <a href="support.html">Support</a>
-    <a href="https://apps.apple.com/app/id6757169962">App Store</a>
-  </nav>
+
+  <!-- The city: city.js draws it, and a still picture stands in when it can't. -->
+  <div class="still" aria-hidden="true"></div>
+  <canvas id="city" aria-hidden="true"></canvas>
+  <div id="labels" aria-hidden="true"></div>
 
   <main id="main">
-    <section class="hero wrap">
-      <div class="hero-copy">
-        <h1 class="display hero-title"><svg class="hero-spark" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M60 0 Q60 60 120 60 Q60 60 60 120 Q60 60 0 60 Q60 60 60 0 Z"/></svg>Points for showing up.</h1>
-        <p class="hero-lead">ForFriendSake is an iPhone app for friend groups that keep saying “we should hang out.” Make a squad, pin a real place, and check in when you get there. Squads earn points for the meetups that happen, and rank against every other squad.</p>
-        <p class="hero-actions">
-          <a class="btn" href="https://apps.apple.com/app/id6757169962">Download on the App Store</a>
-          <span class="hero-meta">Free · iPhone and iPad · iOS&nbsp;26.1 or later</span>
-        </p>
+    <section class="open hero" data-shot="tonight" aria-labelledby="title">
+      <div class="wrap">
+        <h1 id="title">Points for showing up.</h1>
+        <p class="hero-lead">ForFriendSake is an iPhone app for friends who keep saying “we should hang out”. Make a squad, pin a real place, and check in when you get there.</p>
+        <div class="hero-start">
+          <a class="btn" id="get" href="https://apps.apple.com/app/id6757169962">Download on the App Store</a>
+          <p class="hero-meta">Free, for iPhone and iPad<br>on iOS&nbsp;26.1 or later</p>
+        </div>
       </div>
-      <figure class="phone hero-phone">
-        <img class="shot shot-light" src="assets/screens/checkin-light.webp" width="739" height="1600" fetchpriority="high" alt="The check-in screen: an orange tick with sparkles and the words You’re checked in!" />
-        <img class="shot shot-dark" src="assets/screens/checkin-dark.webp" width="739" height="1600" loading="lazy" alt="The check-in screen: an orange tick with sparkles and the words You’re checked in!" />
-      </figure>
+      <div class="wrap hero-foot">
+        <p class="move" data-needs-city hidden><span id="hint" role="status">Tap the city to move the plan.</span> <button id="elsewhere" type="button">Pick for us</button></p>
+        <p class="credit"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>
+      </div>
     </section>
 
-    <section class="band" aria-labelledby="ring-title">
-      <div class="wrap ring-layout">
-        <svg class="ring" id="ring" viewBox="0 0 240 240" role="img" aria-labelledby="ring-desc">
-          <desc id="ring-desc">A map pin with eight friends around it. Five are filled in because they checked in at the place. Three are outlines because they said they would come and did not.</desc>
-          <circle class="ring-track" cx="120" cy="120" r="92" pathLength="100" />
-          <g class="ring-dots">
-            <circle class="dot is-in dot-0" cx="120" cy="28" r="15" />
-            <circle class="dot is-in dot-1" cx="185.1" cy="54.9" r="15" />
-            <circle class="dot is-in dot-2" cx="212" cy="120" r="15" />
-            <circle class="dot" cx="185.1" cy="185.1" r="15" />
-            <circle class="dot is-in dot-3" cx="120" cy="212" r="15" />
-            <circle class="dot" cx="54.9" cy="185.1" r="15" />
-            <circle class="dot is-in dot-4" cx="28" cy="120" r="15" />
-            <circle class="dot" cx="54.9" cy="54.9" r="15" />
-          </g>
-          <path class="ring-pin" d="M120 82c-17.7 0-32 14-32 31.4 0 23.3 32 52.6 32 52.6s32-29.3 32-52.6C152 96 137.7 82 120 82Zm0 44a12.5 12.5 0 1 1 0-25 12.5 12.5 0 0 1 0 25Z" />
-          <path class="ring-spark" d="M156 66 Q156 78 168 78 Q156 78 156 90 Q156 78 144 78 Q156 78 156 66 Z" />
-        </svg>
-        <div class="ring-copy">
-          <h2 class="display section-title" id="ring-title">Only check-ins count.</h2>
-          <p>Saying you’ll come is free. Points come from the people who turn up: check-in opens when your phone is within 250 metres of the pin, and a hangout only scores when enough of the squad checks in.</p>
-          <p>The score is worked out after the hangout ends, on ForFriendSake’s server rather than on anyone’s phone, so nobody can tap their way up the leaderboard.</p>
-          <ul class="ring-key" aria-hidden="true">
-            <li><span class="key-dot is-in"></span>Checked in at the place</li>
-            <li><span class="key-dot"></span>Said they’d come</li>
-          </ul>
+    <section class="open step" id="tuesday" data-shot="tuesday" aria-labelledby="tuesday-title">
+      <div class="wrap">
+        <div class="step-words">
+          <h2 id="tuesday-title">On Tuesday, someone says “we should hang out”.</h2>
+          <p>Everyone agrees, and nobody picks a day. So you start a squad and drop its code in the group chat. The code changes every 7&nbsp;days, so one that gets out goes dead.</p>
         </div>
       </div>
     </section>
 
-    <section class="section wrap" id="how" aria-labelledby="how-title">
-      <h2 class="display section-title" id="how-title">How it works</h2>
-      <ol class="steps">
-        <li>
-          <h3>Start a squad</h3>
-          <p>Invite friends with an 8-character code. Codes change every 7 days and stop working after a set number of uses, so one that escapes the group chat goes dead.</p>
-        </li>
-        <li>
-          <h3>Plan at a real place</h3>
-          <p>Search Apple Maps, drop a pin, set a time. Your squad RSVPs and talks it over in a chat thread just for that plan.</p>
-        </li>
-        <li>
-          <h3>Turn up and check in</h3>
-          <p>Open the activity when you arrive and tap Check In. If you’re still on your way, the app waits for you.</p>
-        </li>
-        <li>
-          <h3>Climb the board</h3>
-          <p>Leaderboards rank squads worldwide and in your country, for this week and for all time.</p>
-        </li>
-      </ol>
+    <section class="open step" data-shot="wednesday" aria-labelledby="wednesday-title">
+      <div class="wrap">
+        <div class="step-words">
+          <h2 id="wednesday-title">By Wednesday, it has a pin.</h2>
+          <p>Search Apple Maps, drop the pin and set a time. Your squad says who’s in, and the plan gets a chat of its own.</p>
+        </div>
+      </div>
     </section>
 
-    <section class="section screens" aria-label="Screens from the app">
-      <div class="screens-row" id="screensRow" role="region" aria-label="Screens from the app, scroll sideways">
+    <section class="open step" data-shot="thursday" aria-labelledby="thursday-title">
+      <div class="wrap">
+        <div class="step-words">
+          <h2 id="thursday-title">On Thursday, people turn up.</h2>
+          <p>Check-in opens when your phone is within 250&nbsp;metres of the pin. That’s the circle, drawn to scale.</p>
+          <p>Jo says “leaving now”. Jo doesn’t count yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="open step" data-shot="friday" aria-labelledby="friday-title">
+      <div class="wrap">
+        <div class="step-words">
+          <h2 id="friday-title">By Friday, it counts.</h2>
+          <p>After the hangout ends, ForFriendSake’s server works out the points from who was there, so nobody can tap their way up from the sofa.</p>
+          <p>When enough of the squad checks in, you climb the leaderboard, in your country and worldwide.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shut words" aria-labelledby="phones-title">
+      <div class="wrap">
+        <h2 id="phones-title">The same week, on your phone</h2>
+        <p>These are real screens from the app.</p>
+      </div>
+      <div class="wrap phones" id="phones" role="group" aria-label="Screens from the app">
         <figure class="phone">
-          <img class="shot shot-light" src="assets/screens/home-light.webp" width="739" height="1600" loading="lazy" alt="Home screen with upcoming activities at Tiong Bahru Market and Marina Bay, the favourite squad Sunday Runners, and the leaderboard." />
-          <img class="shot shot-dark" src="assets/screens/home-dark.webp" width="739" height="1600" loading="lazy" alt="Home screen with upcoming activities at Tiong Bahru Market and Marina Bay, the favourite squad Sunday Runners, and the leaderboard." />
-          <figcaption>Home: your squads and where they rank.</figcaption>
+          <div>
+            <img class="shot-dark" src="assets/screens/home-dark.webp" width="739" height="1600" loading="lazy" alt="Home, with plans at Tiong Bahru Market, Marina Bay Sands Promenade and the Botanic Gardens, and the squad Sunday Runners.">
+            <img class="shot-light" src="assets/screens/home-light.webp" width="739" height="1600" loading="lazy" alt="Home, with plans at Tiong Bahru Market, Marina Bay Sands Promenade and the Botanic Gardens, and the squad Sunday Runners.">
+          </div>
+          <figcaption>Your next plans, and where your squads rank.</figcaption>
         </figure>
         <figure class="phone">
-          <img class="shot shot-light" src="assets/screens/squad-chat-light.webp" width="739" height="1600" loading="lazy" alt="The Sunday Runners squad chat, with a new activity, East Coast Park Long Run, posted as a card in the conversation." />
-          <img class="shot shot-dark" src="assets/screens/squad-chat-dark.webp" width="739" height="1600" loading="lazy" alt="The Sunday Runners squad chat, with a new activity, East Coast Park Long Run, posted as a card in the conversation." />
+          <div>
+            <img class="shot-dark" src="assets/screens/squad-chat-dark.webp" width="739" height="1600" loading="lazy" alt="The Sunday Runners chat. A new plan, East Coast Park Long Run and Breakfast, sits in the conversation as a card.">
+            <img class="shot-light" src="assets/screens/squad-chat-light.webp" width="739" height="1600" loading="lazy" alt="The Sunday Runners chat. A new plan, East Coast Park Long Run and Breakfast, sits in the conversation as a card.">
+          </div>
           <figcaption>Plans land in the squad chat as you make them.</figcaption>
         </figure>
         <figure class="phone">
-          <img class="shot shot-light" src="assets/screens/map-light.webp" width="739" height="1600" loading="lazy" alt="The map of Singapore with activity pins around Marina Bay, the city and the Botanic Gardens." />
-          <img class="shot shot-dark" src="assets/screens/map-dark.webp" width="739" height="1600" loading="lazy" alt="The map of Singapore with activity pins around Marina Bay, the city and the Botanic Gardens." />
+          <div>
+            <img class="shot-dark" src="assets/screens/map-dark.webp" width="739" height="1600" loading="lazy" alt="A map of Singapore with pins for plans around Marina Bay and the city.">
+            <img class="shot-light" src="assets/screens/map-light.webp" width="739" height="1600" loading="lazy" alt="A map of Singapore with pins for plans around Marina Bay and the city.">
+          </div>
           <figcaption>The map shows what’s on near you.</figcaption>
+        </figure>
+        <figure class="phone">
+          <div>
+            <img class="shot-dark" src="assets/screens/checkin-dark.webp" width="739" height="1600" loading="lazy" alt="An orange tick with sparkles, and the words: You’re checked in! Squad points are confirmed when the hangout wraps up.">
+            <img class="shot-light" src="assets/screens/checkin-light.webp" width="739" height="1600" loading="lazy" alt="An orange tick with sparkles, and the words: You’re checked in! Squad points are confirmed when the hangout wraps up.">
+          </div>
+          <figcaption>You’re there, so you’re in.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="section wrap" aria-labelledby="details-title">
-      <h2 class="display section-title" id="details-title">The details</h2>
-      <dl class="details">
-        <div><dt>Sign in</dt><dd>Apple, Google or email. For ages 13 and up.</dd></div>
-        <div><dt>Chat</dt><dd>A thread for each squad and each plan, plus direct messages with anyone you share a squad with.</dd></div>
-        <div><dt>Location</dt><dd>Read while you’re using the map or checking in. You can turn it off in iOS Settings.</dd></div>
-        <div><dt>Your data</dt><dd>No ads, and nothing sold. The <a href="privacy.html">privacy policy</a> lists everything that’s collected.</dd></div>
-        <div><dt>Appearance</dt><dd>Light or dark, with an accent colour you choose.</dd></div>
-        <div><dt>Requires</dt><dd>iOS&nbsp;26.1 or later, on iPhone or iPad.</dd></div>
-      </dl>
+    <section class="shut words" id="questions" aria-labelledby="questions-title">
+      <div class="wrap">
+        <h2 id="questions-title">Things your friends will ask</h2>
+        <dl class="asks">
+        <div>
+          <dt><span class="maya">Maya</span>Is it free?</dt>
+          <dd>Yes. There are no ads, and your data isn’t sold.</dd>
+        </div>
+        <div>
+          <dt><span class="daniel">Daniel</span>Is it going to follow me around?</dt>
+          <dd>No. It reads your location while you’re using the map or checking in, and you can turn that off in iOS Settings. The <a href="privacy.html">privacy policy</a> lists everything that’s collected.</dd>
+        </div>
+        <div>
+          <dt><span class="priya">Priya</span>Can strangers see us?</dt>
+          <dd>Your chats and member list stay inside the squad. Other people can see your squad’s name and points on the leaderboard, and your plans as pins on the map. They can ask to join a plan, and your squad says yes or no.</dd>
+        </div>
+        <div>
+          <dt><span class="jo">Jo</span>Can I check in from bed?</dt>
+          <dd>Only if the plan is at your place. Check-in needs your phone within 250&nbsp;metres of the pin.</dd>
+        </div>
+        <div>
+          <dt><span class="daniel">Daniel</span>What if I have an Android?</dt>
+          <dd>There’s no Android app yet. ForFriendSake needs an iPhone or iPad on iOS&nbsp;26.1 or later.</dd>
+        </div>
+        <div>
+          <dt><span class="maya">Maya</span>How do we sign in?</dt>
+          <dd>With Apple, Google or email. You need to be 13 or older.</dd>
+        </div>
+        </dl>
+      </div>
     </section>
 
-    <section class="section wrap join" id="join" aria-labelledby="join-title">
-      <div class="join-copy">
-        <h2 class="display section-title" id="join-title">Join the Founding Squad</h2>
-        <p>I’m Gurumanie, and I build ForFriendSake on my own. The app is live, and what it does next depends on the people using it. Members get:</p>
-        <ul class="perks">
+    <section class="shut words letter" id="join" aria-labelledby="join-title">
+      <div class="wrap">
+        <h2 id="join-title">I’m Gurumanie, and I make this on my own</h2>
+        <p>The app is live, and what it does next depends on the people using it. If you’d like a say, join the Founding Squad. You get:</p>
+        <ul class="lights">
           <li><strong>Your name in the release notes</strong> when an idea you sent me ships.</li>
           <li><strong>Beta builds through TestFlight</strong> before they reach the App Store.</li>
           <li><strong>A direct line.</strong> Reply to any email and it comes to me.</li>
         </ul>
-        <p class="join-note">There’s no waiting list. The app is already free on the App Store, and the emails are occasional.</p>
+        <a class="btn" href="founding-squad.html">Join the Founding Squad</a>
+        <p class="small">There’s no waiting list. The app is already free on the App Store, and the emails are occasional.</p>
       </div>
+    </section>
 
-      <form class="join-form" id="joinForm">
-        <div class="field">
-          <label for="joinEmail">Email address</label>
-          <input id="joinEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required maxlength="254" />
+    <section class="open finale" data-shot="end" aria-labelledby="end-title">
+      <div class="wrap">
+        <h2 id="end-title">Jo made it.</h2>
+        <p class="hero-lead">Everyone’s at <span data-place>Maxwell Food Centre</span>. That’s the whole idea. Now go and text your friends.</p>
+        <div class="message">
+          <p id="message">Thursday, 8 pm, <span data-place>Maxwell Food Centre</span>. Who’s in?</p>
+          <button id="send" type="button" aria-describedby="message" hidden>Copy</button>
         </div>
-        <fieldset class="field">
-          <legend>Have you tried the app? <span class="optional">Optional</span></legend>
-          <label class="choice"><input type="radio" name="appUsage" value="tried" /> Yes, I’ve used it</label>
-          <label class="choice"><input type="radio" name="appUsage" value="downloaded" /> I downloaded it but haven’t used it much</label>
-          <label class="choice"><input type="radio" name="appUsage" value="not-yet" /> Not yet</label>
-        </fieldset>
-        <div class="field checks">
-          <label class="choice"><input type="checkbox" name="wantsBeta" /> Send me TestFlight beta invites</label>
-          <label class="choice"><input type="checkbox" name="consent" required /> Email me about ForFriendSake: what’s new, beta builds, and the odd question about what to build next. I can unsubscribe at any time.</label>
-          <label class="choice"><input type="checkbox" name="age" required /> I’m 13 or older</label>
+        <div class="hero-start">
+          <a class="btn" href="https://apps.apple.com/app/id6757169962">Download on the App Store</a>
         </div>
-        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGThYYXt8bKpI6fh" data-theme="auto" data-size="flexible"></div>
-        <button class="btn" type="submit">Join the Founding Squad</button>
-        <p class="form-status" id="joinStatus" role="status" tabindex="-1" hidden></p>
-        <p class="form-fine">How your email is used: <a href="privacy.html#founding-squad">privacy policy</a>.</p>
-      </form>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p class="footer-meta">ForFriendSake · 13+ · © 2026 Gurumanie Singh Dhiman</p>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="https://apps.apple.com/app/id6757169962">App Store</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="support.html">Support</a>
-        <a href="mailto:support@forfriendsake.com">support@forfriendsake.com</a>
-      </nav>
+    <div class="wrap">
+      <div class="footer-inner">
+        <p>© 2026 Gurumanie Singh Dhiman. For ages 13 and up.</p>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="https://apps.apple.com/app/id6757169962">App Store</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="support.html">Support</a>
+          <a href="mailto:support@forfriendsake.com">support@forfriendsake.com</a>
+        </nav>
+      </div>
+      <p class="credit">The city is central Singapore. Its streets and buildings come from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, by way of <a href="https://openfreemap.org">OpenFreeMap</a> and <a href="https://www.openmaptiles.org">OpenMapTiles</a>.</p>
     </div>
   </footer>
 
-  <script src="site.js" defer></script>
-  <script src="community.js" defer></script>
+  <script src="site.js?v=2" defer></script>
+  <script src="city.js" type="module"></script>
 </body>
 </html>

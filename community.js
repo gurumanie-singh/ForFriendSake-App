@@ -3,6 +3,7 @@
    to a server, and are removed from the address bar as soon as they are read. */
 
 const API = "https://us-central1-forfriendsake-6b5d0.cloudfunctions.net/";
+const STUCK = "That didn’t go through. Try again in a few minutes. If it keeps happening, email support@forfriendsake.com.";
 
 async function post(name, payload) {
   try {
@@ -13,9 +14,9 @@ async function post(name, payload) {
     });
     const out = await res.json().catch(() => ({}));
     if (res.ok && out.ok) return out;
-    return { ok: false, error: out.error || "Something went wrong. Try again in a minute." };
+    return { ok: false, error: out.error || STUCK };
   } catch (e) {
-    return { ok: false, error: "Couldn’t reach the server. Check your connection and try again." };
+    return { ok: false, error: navigator.onLine === false ? "You’re offline. Connect to the internet and try again." : STUCK };
   }
 }
 
@@ -40,13 +41,14 @@ function busy(button, label) {
 
 function initSignup() {
   const form = document.getElementById("joinForm");
-  // Turnstile loads only when the form is near or touched — most visitors
-  // never reach it (performance + privacy; see privacy.html § 6).
+  // Turnstile loads only when the form is in view or touched (see privacy.html § 6),
+  // so nothing from Cloudflare loads for people who came here to send an idea.
   if (form) {
     let loaded = false;
     const loadTurnstile = () => {
       if (loaded) return;
       loaded = true;
+      form.querySelector(".cf-turnstile").dataset.theme = document.documentElement.dataset.theme === "light" ? "light" : "dark";
       const s = document.createElement("script");
       s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
       s.async = true;
@@ -55,7 +57,7 @@ function initSignup() {
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(([e], o) => {
         if (e.isIntersecting) { loadTurnstile(); o.disconnect(); }
-      }, { rootMargin: "600px" }).observe(form);
+      }, { rootMargin: "80px" }).observe(form);
     } else {
       loadTurnstile();
     }
@@ -71,7 +73,10 @@ function initSignup() {
     const data = new FormData(form);
     const turnstileToken = data.get("cf-turnstile-response") || "";
     if (!turnstileToken) {
-      setStatus(status, "The spam check is still loading. Give it a second and try again.", true);
+      setStatus(status, window.turnstile
+        ? "Finish the spam check above, then try again."
+        : "The spam check hasn’t loaded. If you use a content blocker, turn it off for this page and reload.", true);
+      status.focus();
       return;
     }
     busy(button, "Joining…");
@@ -132,13 +137,12 @@ function initIdeas() {
   if (!form) return;
   const status = document.getElementById("ideaStatus");
   const welcome = document.getElementById("welcomeNote");
-  const noToken = document.getElementById("noToken");
+  // The link in the welcome email opens the ideas half of this page. Without it, the page is for joining.
   const { value: manageToken, params } = takeFragment("m");
-  if (!manageToken) {
-    form.hidden = true;
-    noToken.hidden = false;
-    return;
-  }
+  if (!manageToken) return;
+  document.getElementById("signup").hidden = true;
+  document.getElementById("ideas").hidden = false;
+  document.title = "Send an idea · ForFriendSake";
   if (params.get("welcome") === "1") welcome.hidden = false;
   const button = form.querySelector("button[type=submit]");
 

@@ -1,0 +1,6 @@
+# Found a security problem in ForFriendSake, the app or any forfriendsake.com site?
+# Please tell me before you tell anyone else. I read every report.
+Contact: mailto:support@forfriendsake.com?subject=Security
+Expires: 2027-12-20T00:00:00Z
+Preferred-Languages: en
+Canonical: https://www.forfriendsake.com/.well-known/security.txt
