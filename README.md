@@ -24,6 +24,7 @@ The 250 metre circle is drawn to scale, because that is how far check-in reaches
 | Path | What it is |
 |---|---|
 | `index.html`, `city.js` | The home page, and the city behind it |
+| `join/` | What an invite link opens: `/join/?code=ABCD2345` shows the code and the way to the app |
 | `founding-squad.html` | Joining the Founding Squad. With the link from the welcome email, it's the page for sending ideas |
 | `confirm.html`, `unsubscribe.html` | The other pages the emails link to |
 | `community.js` | Calls the Founding Squad Cloud Functions. Their source is in the app repo, in `functions/community/` |
@@ -33,8 +34,9 @@ The 250 metre circle is drawn to scale, because that is how far check-in reaches
 | `assets/city-dark.webp`, `assets/city-light.webp` | Still pictures for browsers without WebGL or JavaScript |
 | `assets/screens/` | Real screens from the app |
 | `privacy/`, `support/` | Redirects from old addresses |
+| `.well-known/apple-app-site-association` | Lets iOS open invite links straight in the app, from the first version that asks for them (`feature/core-loop` in the app repo) |
 
-Browsers keep a file for 10 minutes. When you change a page and `site.css`, `site.js` or `community.js` together, raise the number in `?v=2` on every page, so nobody gets half of the old site.
+Browsers keep a file for 10 minutes. When you change a page and `site.css`, `site.js` or `community.js` together, raise the number in `?v=3` on every page, so nobody gets half of the old site.
 
 ## Keeping it safe
 

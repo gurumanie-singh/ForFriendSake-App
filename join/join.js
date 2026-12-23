@@ -1,27 +1,56 @@
-// Shows the invite code from /join/?code=ABCD2345 or /join/ABCD2345.
-// Mirrors InviteLink in the app: 6-8 letters and digits, nothing else.
+/* The invite page. Shows the code from /join/?code=ABCD2345 and copies it.
+   The rule for a code is the same as InviteLink in the app: 6 to 8 letters and digits. */
+
 (function () {
   "use strict";
-  var raw = new URLSearchParams(window.location.search).get("code");
-  if (!raw) {
-    var parts = window.location.pathname.split("/").filter(Boolean);
-    if (parts.length === 2 && parts[0] === "join") raw = parts[1];
+
+  function clean(raw) {
+    var code = (raw || "").trim().toUpperCase();
+    return /^[A-Z0-9]{6,8}$/.test(code) ? code : null;
   }
-  var code = (raw || "").trim().toUpperCase();
-  if (!/^[A-Z0-9]{6,8}$/.test(code)) return;
+  function byId(id) { return document.getElementById(id); }
 
-  var el = document.getElementById("joinCode");
-  el.textContent = code;
-  el.hidden = false;
-  el.setAttribute("aria-label", "Invite code " + code.split("").join(" "));
+  var place = byId("code");
 
-  var copy = document.getElementById("joinCopy");
+  // GitHub Pages shows 404.html for /join/ABCD2345, so that page loads this file too.
+  if (!place) {
+    var parts = location.pathname.split("/").filter(Boolean);
+    var typed = parts.length === 2 && parts[0].toLowerCase() === "join" ? clean(parts[1]) : null;
+    if (typed) location.replace("/join/?code=" + typed);
+    return;
+  }
+
+  var code = clean(new URLSearchParams(location.search).get("code"));
+  if (!code) {
+    byId("no-code").hidden = false;
+    return;
+  }
+
+  // Two halves are easier to read out. There is no space between them, so copying by hand works too.
+  var half = code.length === 7 ? 4 : code.length / 2;
+  [code.slice(0, half), code.slice(half)].forEach(function (part) {
+    var span = document.createElement("span");
+    span.setAttribute("aria-hidden", "true");
+    span.textContent = part;
+    place.append(span);
+  });
+  var spoken = document.createElement("span");
+  spoken.className = "sr-only";
+  spoken.textContent = "Invite code: " + code.split("").join(" ");
+  place.append(spoken);
+  place.hidden = false;
+  byId("this").textContent = "this";
+
+  var copy = byId("copy");
   if (!navigator.clipboard) return;
   copy.hidden = false;
   copy.addEventListener("click", function () {
     navigator.clipboard.writeText(code).then(function () {
       copy.textContent = "Copied";
-      setTimeout(function () { copy.textContent = "Copy code"; }, 1800);
+      setTimeout(function () { copy.textContent = "Copy code"; }, 2000);
+    }).catch(function () {
+      // Some apps' built-in browsers refuse. The code is on the screen to type in.
+      copy.hidden = true;
     });
   });
 })();
