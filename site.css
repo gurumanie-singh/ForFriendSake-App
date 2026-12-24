@@ -22,7 +22,8 @@
   --line-firm: rgb(214 224 240 / 0.38);
   --button: #f4f5f7;
   --button-ink: #0a0b0d;
-  --header: rgb(0 0 0 / 0.92);
+  /* Not quite solid: under a solid bar Chromium cut as much off the foot of the city. */
+  --header: rgb(0 0 0 / 0.996);
   --error: #ff9a76;
 
   /* the city */
@@ -52,7 +53,7 @@
   --line-firm: rgb(20 34 56 / 0.4);
   --button: #0e1217;
   --button-ink: #ffffff;
-  --header: rgb(243 245 248 / 0.94);
+  --header: rgb(243 245 248 / 0.996);
   --error: #b23a12;
   --lamp: #33435c;
   --warm: #10161f;
@@ -107,11 +108,6 @@ img { display: block; max-width: 100%; height: auto; }
   border-bottom: 1px solid transparent; transition: background-color 0.3s, border-color 0.3s;
 }
 .site-nav.is-solid { background: var(--header); border-color: var(--line); }
-@media (min-width: 860px) and (hover: hover) {
-  :root { --header: rgb(0 0 0 / 0.72); }
-  :root[data-theme="light"] { --header: rgb(243 245 248 / 0.8); }
-  .site-nav.is-solid { -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
-}
 .nav-inner { width: min(100% - 40px, 1160px); height: 100%; margin-inline: auto; display: flex; align-items: center; gap: 4px; }
 .nav-brand {
   display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-right: auto;
@@ -155,11 +151,14 @@ html:not(.js) .theme { display: none; }
 }
 @media (max-width: 520px) { .nav-links:has(:not(.spare)) + .nav-get { display: none; } }
 @media (max-width: 374px) { .nav-link:nth-last-child(2) { display: none; } }
+/* The button keeps its words. On the smallest phones the brand gives up its own. */
+.nav-get { flex: none; }
+@media (max-width: 349px) { .nav-brand:has(~ .nav-get:not(.waits)) { font-size: 0; gap: 0; } }
 
 /* ── Buttons ──────────────────────────────────────────────── */
 
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 clamp(20px, 6vw, 26px); border-radius: 999px; text-align: center;
   background: var(--button); color: var(--button-ink); font-weight: 640; text-decoration: none;
   transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s;
 }
@@ -204,16 +203,34 @@ html:not(.js) .theme { display: none; }
 
 /* The page slides over the city. Some parts of it are see-through. */
 main { position: relative; z-index: 2; }
-.open { position: relative; }
+.open { position: relative; isolation: isolate; }
 .shut { position: relative; background: var(--bg); }
 .open + .shut::before { content: ""; position: absolute; inset: auto 0 100%; height: 160px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
 .city-on .open { cursor: crosshair; }
-.open :is(h1, h2, p) { cursor: auto; }
-/* Clears the dots right behind the letters. */
-.hero-lead, .hero-meta, .hero-foot p, .step p { text-shadow: 0 0 3px var(--bg), 0 0 6px var(--bg), 0 0 12px var(--bg), 0 0 18px var(--bg); }
+.open :is(.plain, p) { cursor: auto; }
+/* Words over the city bring a patch of plain page along, with soft edges. The camera dims
+   the place where they come to rest, but on the way there they cross the brightest streets.
+   Every patch lies under all the words of its section. */
+.plain { --side: 120px; --above: 90px; --below: 90px; position: relative; width: fit-content; max-width: 100%; }
+.plain::before {
+  content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--above)) calc(-1 * var(--side)) calc(-1 * var(--below)); background: var(--bg); pointer-events: none;
+  --down: linear-gradient(transparent, rgb(0 0 0 / 0.5) calc(var(--above) * 0.5), #000 calc(var(--above) * 0.85), #000 calc(100% - var(--below) * 0.85), rgb(0 0 0 / 0.5) calc(100% - var(--below) * 0.5), transparent);
+  --across: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.5) calc(var(--side) * 0.5), #000 calc(var(--side) * 0.85), #000 calc(100% - var(--side) * 0.85), rgb(0 0 0 / 0.5) calc(100% - var(--side) * 0.5), transparent);
+  -webkit-mask: var(--down), var(--across); -webkit-mask-composite: source-in; mask: var(--down), var(--across); mask-composite: intersect;
+}
+/* The pin stands close to these words: beside them on a computer, below them on a phone. */
+.hero .plain { --side: min(84px, 6vw); --below: 60px; }
+/* On a phone held upright it goes from edge to edge. */
+@media (max-width: 859px) and (max-aspect-ratio: 13/10) {
+  .plain { --above: 64px; --below: 64px; width: auto; }
+  .plain::before { inset-inline: -20px; -webkit-mask: var(--down); mask: var(--down); }
+  .hero .plain { --below: 26px; }
+}
+.hero-foot p { position: relative; }
+.hero-foot p::before { content: ""; position: absolute; z-index: -1; inset: -7px -16px; border-radius: 99px; background: var(--bg); opacity: 0.88; filter: blur(8px); pointer-events: none; }
 
 .hero { min-height: 100vh; min-height: 100svh; padding: clamp(96px, 15vh, 156px) 0 40px; display: flex; flex-direction: column; }
-.hero h1 { max-width: 7.6em; font-size: clamp(3.1rem, 1.6rem + 5.6vw, 6.4rem); font-weight: 700; line-height: 0.94; letter-spacing: -0.032em; }
+.hero h1 { max-width: 5.7em; font-size: clamp(3.1rem, 1.6rem + 5.6vw, 6.4rem); font-weight: 700; line-height: 0.94; letter-spacing: -0.032em; }
 .hero-lead { max-width: 25em; margin-top: 22px; color: var(--ink-2); font-size: clamp(1.125rem, 1.05rem + 0.32vw, 1.3rem); line-height: 1.45; text-wrap: pretty; }
 .hero-start { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 28px; }
 .hero-meta { color: var(--ink-2); font-size: 1rem; line-height: 1.4; }

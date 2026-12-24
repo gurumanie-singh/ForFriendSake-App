@@ -391,7 +391,7 @@ const isWide = () => width >= 860 || width > height * 1.3; // a phone on its sid
 function shots() {
   const wide = isWide(), tall = height / width;
   if (wide) {
-    const x = width > 1500 ? 0.34 : 0.38;
+    const x = width > 1500 ? 0.34 : width < 1000 ? 0.48 : 0.38; // clear of the words beside it
     return {
       tonight: { turn: 128, tilt: 15.5, far: 2350, x, y: -0.42, dx: 0, dy: 0, shade: [-0.85, -0.55, 0.95, 1.0], dim: 0.88 },
       tuesday: { turn: 118, tilt: 34, far: 4300, x: 0.34, y: -0.1, dx: 100, dy: 350, shade: [-0.85, 0, 0.8, 1.3], dim: 0.85 },
@@ -998,7 +998,7 @@ function listen() {
   // A click on the city moves the plan. Links, buttons and selected words keep working.
   // Each part listens for itself, because iPhones don't report taps on plain areas to the document.
   const tap = (event) => {
-    if (!started || event.target.closest("a, button, h1, h2, p") || String(getSelection())) return;
+    if (!started || event.target.closest("a, button, p, .plain") || String(getSelection())) return;
     const ground = onGround(event.clientX, event.clientY);
     if (ground) moveTo(nearest(ground[0], ground[1], 240));
   };

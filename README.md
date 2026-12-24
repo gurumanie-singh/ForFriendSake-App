@@ -17,6 +17,8 @@ The home page is central Singapore at night, drawn from its real streets and bui
 1. **A light is somebody who is there. An outline is somebody who said they would come.** Jo is an outline until the very end.
 2. **Colour belongs to people.** Everything else is black and white.
 
+Words never lie on the bare city. Anything written over it goes inside `.plain`, which brings a patch of plain page along (`site.css`).
+
 The 250 metre circle is drawn to scale, because that is how far check-in reaches in the app. The site never promises points for a check-in: they are worked out after the hangout ends.
 
 ## Where things are
@@ -33,11 +35,11 @@ The 250 metre circle is drawn to scale, because that is how far check-in reaches
 | `site.css`, `site.js`, `theme.js` | Shared styles, the header and theme switch, and the theme before anything is drawn |
 | `assets/city.bin` | The streets, shoreline and towers (see below) |
 | `assets/city-dark.webp`, `assets/city-light.webp` | Still pictures for browsers without WebGL or JavaScript |
-| `assets/screens/` | Real screens from the app |
+| `assets/screens/` | Real screens from the app, 739 × 1600. `testCaptureWebsite` in the app repo takes them, by day and by night |
 | `privacy/`, `support/` | Redirects from old addresses |
 | `.well-known/apple-app-site-association` | Lets iOS open invite links straight in the app, from the first version that asks for them (`feature/core-loop` in the app repo) |
 
-Browsers keep a file for 10 minutes. When you change a page and `site.css`, `site.js` or `community.js` together, raise the number in `?v=4` on every page, so nobody gets half of the old site.
+Browsers keep a file for 10 minutes. When you change a page and `site.css`, `site.js` or `community.js` together, raise the number in `?v=5` on every page, so nobody gets half of the old site.
 
 ## Keeping it safe
 
