@@ -4,7 +4,7 @@ The website for [ForFriendSake](https://apps.apple.com/app/id6757169962), an iPh
 
 ![Singapore at night, drawn in dots of light, with a circle around Maxwell Food Centre. Text: Points for showing up.](assets/og.png)
 
-It's plain HTML, CSS and JavaScript, served by GitHub Pages from `main`. There is no build step and no library, so **a push to `main` is live within minutes**.
+It's plain HTML, CSS and JavaScript, served by Cloudflare Pages from `main` (project `forfriendsake`). There is no build step and no library, so **a push to `main` is live within a minute or two**. Pushes to other branches get a preview address of their own.
 
 ```bash
 python3 -m http.server 8000   # then open localhost:8000
@@ -39,11 +39,18 @@ The 250 metre circle is drawn to scale, because that is how far check-in reaches
 | `privacy/`, `support/` | Redirects from old addresses |
 | `.well-known/apple-app-site-association` | Lets iOS open invite links straight in the app, from the first version that asks for them (`feature/core-loop` in the app repo) |
 
-Browsers keep a file for 10 minutes. When you change a page and `site.css`, `site.js` or `community.js` together, raise the number in `?v=5` on every page, so nobody gets half of the old site.
+Browsers ask for a newer file on every visit, so a change shows up at once. The `?v=5` on `site.css`, `site.js` and `community.js` is from the time on GitHub Pages and does no harm.
+
+## Addresses
+
+The site is `www.forfriendsake.com`, a CNAME at Porkbun to `forfriendsake.pages.dev`. Cloudflare sends `/support.html` on to `/support`, so old links and the ones in emails keep working.
+
+`forfriendsake.com` without `www` is still answered by GitHub Pages, which sends it on to `www`. **Don't switch GitHub Pages off or delete `CNAME`** until something else does that job. GitHub's certificate for it ends on 13 February 2027 and may not renew, because `www` no longer points there.
 
 ## Keeping it safe
 
 - Every page has a Content-Security-Policy that names exactly what it may load. Most pages can only use their own files. Only `founding-squad.html` may load anything from another company (Cloudflare Turnstile, the spam check).
+- `_headers` holds what only works as a header: always HTTPS (HSTS), no framing by other sites, and no guessing of file types.
 - No scripts or styles are written into the pages, and no script turns text into HTML. If a change needs either, change the design and not the policy.
 - The consent sentence on the signup form must match `CONSENT_VERSION` in `functions/community/core.js`. Change both together.
 - To report a security problem, see [`security.txt`](https://www.forfriendsake.com/.well-known/security.txt).

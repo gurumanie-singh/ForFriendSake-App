@@ -12,7 +12,7 @@
 
   var place = byId("code");
 
-  // GitHub Pages shows 404.html for /join/ABCD2345, so that page loads this file too.
+  // /join/ABCD2345 has no file, so it shows 404.html. That page loads this file too.
   if (!place) {
     var parts = location.pathname.split("/").filter(Boolean);
     var typed = parts.length === 2 && parts[0].toLowerCase() === "join" ? clean(parts[1]) : null;
