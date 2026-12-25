@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- What this page may load. The rule against framing is in _headers: it only works as a header. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>You’re confirmed · ForFriendSake</title>
+  <meta name="description" content="Your email is confirmed. Open ForFriendSake and sign in.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://www.forfriendsake.com/confirmed">
+  <!-- On an iPhone, Safari shows a bar with a button that opens the app. -->
+  <meta name="apple-itunes-app" content="app-id=6757169962">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="preload" href="assets/fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css?v=5">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-nav" id="site-nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="./">
+        <svg class="mark" viewBox="177 185 927 765" aria-hidden="true" focusable="false"><path class="m-y" d="M260 210 Q260 270 320 270 Q260 270 260 330 Q260 270 200 270 Q260 270 260 210 Z"/><path class="m-m" d="M1010 600 C988 552 860 548 860 628 C860 708 1024 704 1024 792 C1024 880 872 890 846 836"/><path class="m-o" d="M392 830 V430 C392 310 446 258 522 266"/><path class="m-y" d="M636 830 V430 C636 310 690 258 766 266"/><path class="m-o m-arm" d="M282 480 H746"/></svg>
+        ForFriendSake
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a class="nav-link spare" href="./">Home</a>
+        <a class="nav-link" href="privacy.html">Privacy</a>
+        <a class="nav-link" href="support.html">Support</a>
+      </nav>
+      <a class="nav-get" id="nav-get" href="https://apps.apple.com/app/id6757169962">Get the app</a>
+      <button class="theme" id="theme" type="button" aria-label="Switch to day">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Where "Continue" leads after someone taps the link in the app's confirmation email. -->
+  <main id="main" class="doc">
+    <div class="wrap">
+      <header class="doc-header">
+        <h1>You’re confirmed.</h1>
+        <p class="doc-lede">Open ForFriendSake and sign in with the email and password you chose.</p>
+      </header>
+      <svg class="nobody" viewBox="0 0 420 210" role="img" aria-label="A circle around a pin. One light is inside it, labelled: you, just got here.">
+        <defs><radialGradient id="you"><stop offset="0" stop-color="currentColor" stop-opacity=".6"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs>
+        <ellipse class="ring" cx="150" cy="88" rx="146" ry="64"/>
+        <circle class="pin" cx="150" cy="80" r="5"/>
+        <g class="p0"><circle cx="90" cy="112" r="22" fill="url(#you)"/><circle class="dot" cx="90" cy="112" r="7"/></g>
+        <text x="110" y="117"><tspan class="name">You</tspan> just got here</text>
+      </svg>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <p>© 2026 Gurumanie Singh Dhiman. For ages 13 and up.</p>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="./">Home</a>
+          <a href="https://apps.apple.com/app/id6757169962">App Store</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="support.html">Support</a>
+          <a href="mailto:support@forfriendsake.com">support@forfriendsake.com</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="site.js?v=5" defer></script>
+</body>
+</html>

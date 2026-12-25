@@ -30,6 +30,7 @@ The 250 metre circle is drawn to scale, because that is how far check-in reaches
 | `organisers.html`, `turnout.js` | For teams and clubs, with the map of who turned up |
 | `founding-squad.html` | Joining the Founding Squad. With the link from the welcome email, it's the page for sending ideas |
 | `confirm.html`, `unsubscribe.html` | The other pages the emails link to |
+| `confirmed.html` | Where people land after confirming their email for the app. Firebase Hosting sends them here (`hosting` in the app repo's `firebase.json`) |
 | `community.js` | Calls the Founding Squad Cloud Functions. Their source is in the app repo, in `functions/community/` |
 | `support.html`, `privacy.html`, `404.html` | Help, the privacy policy, and the page for wrong addresses |
 | `site.css`, `site.js`, `theme.js` | Shared styles, the header and theme switch, and the theme before anything is drawn |
