@@ -69,14 +69,27 @@
     }).observe(big);
   }
 
-  /* ── The row of phones ────────────────────────────
-     It scrolls sideways on small screens, where the keyboard needs a way in. */
+  /* ── The walk around the bay ──────────────────────
+     Eight pictures that scroll sideways. A finger, a trackpad and the arrow keys work
+     without this; the two buttons are for a mouse. */
 
-  var phones = byId("phones"), narrow = matchMedia("(max-width: 859px)");
-  if (phones) {
-    var reach = function () { if (narrow.matches) phones.tabIndex = 0; else phones.removeAttribute("tabindex"); };
-    reach();
-    narrow.addEventListener("change", reach);
+  var walk = byId("walk"), go = byId("walk-go");
+  if (walk && go) {
+    var back = go.children[0], on = go.children[1];
+    var move = function (way) {
+      var one = walk.querySelector("li").offsetWidth, fit = Math.max(1, Math.floor(walk.clientWidth / one) - 1);
+      walk.scrollBy({ left: way * one * fit, behavior: calm.matches ? "auto" : "smooth" });
+    };
+    var ends = function () {
+      back.disabled = walk.scrollLeft < 8;
+      on.disabled = walk.scrollLeft > walk.scrollWidth - walk.clientWidth - 8;
+    };
+    back.addEventListener("click", function () { move(-1); });
+    on.addEventListener("click", function () { move(1); });
+    walk.addEventListener("scroll", ends, { passive: true });
+    addEventListener("resize", ends);
+    ends();
+    go.hidden = false;
   }
 
   /* ── The message for the group chat ───────────── */

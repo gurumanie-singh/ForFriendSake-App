@@ -255,26 +255,24 @@ main { position: relative; z-index: 2; }
 /* ── On your phone ────────────────────────────────────────── */
 
 .words { padding: clamp(84px, 11vw, 150px) 0 0; }
-.words > .wrap > p { max-width: 33em; margin-top: 16px; color: var(--ink-2); text-wrap: pretty; }
-.phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 36px); margin-top: clamp(36px, 5vw, 60px); }
-.phone { min-width: 0; }
-.phone > div {
-  overflow: hidden; aspect-ratio: 739 / 1360; border: 1px solid var(--line-firm); border-bottom: 0;
-  border-radius: 13.5% 13.5% 0 0 / 7.4% 7.4% 0 0; background: var(--bg);
-  -webkit-mask: linear-gradient(#000 78%, transparent); mask: linear-gradient(#000 78%, transparent);
-}
-.phone img { width: 100%; }
-.phone figcaption { margin-top: 6px; color: var(--ink-2); font-size: 1rem; line-height: 1.4; text-wrap: balance; }
-.shot-light, :root[data-theme="light"] .shot-dark { display: none; }
-:root[data-theme="light"] .shot-light { display: block; }
-@media (max-width: 859px) {
-  .phones {
-    width: 100%; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(62vw, 260px);
-    padding-inline: 20px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none;
-  }
-  .phones::-webkit-scrollbar { display: none; }
-  .phone { scroll-snap-align: start; }
-}
+.words > .wrap > p, .walk-top p { max-width: 33em; margin-top: 16px; color: var(--ink-2); text-wrap: pretty; }
+/* The App Store pictures: one panorama, cut into eight, so nothing may come between them. */
+.walk-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+.walk-go { display: flex; gap: 10px; flex: none; }
+.walk-go[hidden] { display: none; }
+.walk-go button { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 1px solid var(--line-firm); border-radius: 50%; background: none; color: var(--ink); cursor: pointer; transition: opacity 0.2s, background-color 0.2s; }
+.walk-go button:disabled { opacity: 0.32; cursor: default; }
+.walk-go svg { width: 20px; height: 20px; }
+@media (hover: hover) { .walk-go button:not(:disabled):hover { background: var(--ink); color: var(--bg); } }
+@media (max-width: 640px) { .walk-go { display: none; } }
+.walk { margin-top: clamp(36px, 5vw, 60px); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--in); --in: max(20px, (100vw - 1160px) / 2); scrollbar-width: none; }
+.walk::-webkit-scrollbar { display: none; }
+.walk ol { display: flex; width: max-content; margin: 0; padding: 0 var(--in); list-style: none; }
+.walk li { flex: none; width: clamp(236px, 24vw, 345px); scroll-snap-align: start; }
+.walk li + li { margin-left: -1px; }
+.walk img { display: block; width: 100%; height: auto; }
+.walk li:first-child img { border-radius: 26px 0 0 26px; }
+.walk li:last-child img { border-radius: 0 26px 26px 0; }
 
 /* ── What your friends will ask ───────────────────────────── */
 

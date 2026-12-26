@@ -14,7 +14,7 @@ python3 -m http.server 8000   # then open localhost:8000
 
 The home page is central Singapore at night, drawn from its real streets and buildings. It tells the story of one hangout, from Tuesday to Friday, and anyone can tap the city to move the plan. Two rules hold on every page:
 
-1. **A light is somebody who is there. An outline is somebody who said they would come.** Jo is an outline until the very end.
+1. **A light is somebody who is there. An outline is somebody who said they would come.** Jo is an outline until the very end, on the home page and in the row of pictures.
 2. **Colour belongs to people.** Everything else is black and white.
 
 Words never lie on the bare city. Anything written over it goes inside `.plain`, which brings a patch of plain page along (`site.css`).
@@ -36,7 +36,7 @@ The 250 metre circle is drawn to scale, because that is how far check-in reaches
 | `site.css`, `site.js`, `theme.js` | Shared styles, the header and theme switch, and the theme before anything is drawn |
 | `assets/city.bin` | The streets, shoreline and towers (see below) |
 | `assets/city-dark.webp`, `assets/city-light.webp` | Still pictures for browsers without WebGL or JavaScript |
-| `assets/screens/` | Real screens from the app, 739 × 1600. `testCaptureWebsite` in the app repo takes them, by day and by night |
+| `assets/walk/` | The App Store screenshots for iPhone, 690 × 1500. They are one panorama of Marina Bay cut into eight, so they stand side by side without a gap. The full size is in the app repo, in `docs/aso/appstore/` |
 | `privacy/`, `support/` | Redirects from old addresses |
 | `.well-known/apple-app-site-association` | Lets iOS open invite links straight in the app, from the first version that asks for them (`feature/core-loop` in the app repo) |
 
@@ -46,7 +46,9 @@ Browsers ask for a newer file on every visit, so a change shows up at once. The 
 
 The site is `www.forfriendsake.com`, a CNAME at Porkbun to `forfriendsake.pages.dev`. Cloudflare sends `/support.html` on to `/support`, so old links and the ones in emails keep working.
 
-`forfriendsake.com` without `www` is still answered by GitHub Pages, which sends it on to `www`. **Don't switch GitHub Pages off or delete `CNAME`** until something else does that job. GitHub's certificate for it ends on 13 February 2027 and may not renew, because `www` no longer points there.
+`forfriendsake.com` without `www` goes to Firebase Hosting (project `forfriendsake-6b5d0`), which sends it on to `www` with the rest of the address kept. It has done that since 27 December 2026. Before, it was GitHub Pages.
+
+GitHub Pages no longer answers for either address, and `CNAME` is a leftover from then. `threat-brief`, `shell-street` and `vocabrawl` are on GitHub Pages in repos of their own and have nothing to do with this one.
 
 ## Keeping it safe
 
