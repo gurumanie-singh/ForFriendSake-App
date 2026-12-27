@@ -77,10 +77,10 @@
               <tr><td>Date of birth</td><td>Check that you are 13 or older, and let only people aged 18 and over plan bars and clubs. No other user can see it</td></tr>
               <tr><td>Profile photo</td><td>Optional avatar in your profile and squads</td></tr>
               <tr><td>Sign-in identifiers</td><td>Apple, Google, or email credentials handled by Firebase Authentication</td></tr>
-              <tr><td>Location, when you use the map or check in</td><td>Show nearby activities and verify you are within 250 metres of an activity pin. We do not track location in the background for this product’s check-in flow</td></tr>
+              <tr><td>Location, when you use the map, check in, or make a squad</td><td>Show nearby activities, verify you are within 250 metres of an activity pin, and note a new squad’s city and country. We do not track location in the background for this product’s check-in flow</td></tr>
               <tr><td>Squad memberships, roles, and invite metadata</td><td>Create, join, and manage squads. Invite codes are 8 characters, rotate every 7 days, and cap redemptions</td></tr>
               <tr><td>Activities created, RSVPs, and GPS check-ins</td><td>Planning, attendance, and server-side scoring</td></tr>
-              <tr><td>Points and leaderboard standings</td><td>Weekly and all-time ranks worldwide and by country</td></tr>
+              <tr><td>Points and leaderboard standings</td><td>Monthly and all-time ranks worldwide and by country</td></tr>
               <tr><td>Messages in squad threads, activity threads, and DMs</td><td>Chat between people who already share a squad. DMs open automatically in that case</td></tr>
               <tr><td>Device type, OS version, and push token</td><td>Deliver the app and send push notifications you have allowed</td></tr>
             </tbody>
@@ -162,7 +162,7 @@
 
         <section class="doc-section">
         <h2>7. Location</h2>
-        <p>Location is read while you use the map or check in to an activity. Check-in only unlocks within 250 metres of the pin. Being further away is treated as “not there yet.” You can revoke location permission in iOS Settings. Without it, check-in and map features will not work fully.</p>
+        <p>Location is read while you use the map or check in to an activity. It is also read once when you make a squad, to note the squad’s city and country, which only its members can see. Check-in only unlocks within 250 metres of the pin. Being further away is treated as “not there yet.” You can revoke location permission in iOS Settings. Without it, check-in and map features will not work fully.</p>
         </section>
 
         <section class="doc-section">
